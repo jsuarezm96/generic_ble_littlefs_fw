@@ -23,12 +23,6 @@ BLE-FS v1" de su README). Este firmware funciona con ese `.json` tal cual.
 - Logs por la consola USB (y por RTT con `rtt.conf`) con cada orden que
   llega y cada respuesta que sale.
 
-> **Ojo con el firmware del sensor de piragua.** La partición es la misma
-> que usa `kayak_sensor_nrf52_dev` para las sesiones (QSPI entera, mismo
-> formato): si cargas este firmware en una XIAO con sesiones, se ven y se
-> pueden borrar desde la app. Solo se formatea si LittleFS no se puede
-> montar.
-
 ## Requisitos
 
 | | |
