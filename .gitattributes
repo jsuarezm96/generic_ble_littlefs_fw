@@ -1,0 +1,2 @@
+# El script de tests corre en Linux/WSL: sin CRLF.
+*.sh text eol=lf

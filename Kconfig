@@ -1,0 +1,102 @@
+# Opciones del firmware BLE-FS v1. Cambia los valores en prj.conf (o en un
+# .conf extra con -DEXTRA_CONF_FILE=...). Si cambias el nombre o los UUID,
+# cambia tambien config/device.json de la app (ver README).
+
+menu "BLE-FS"
+
+config BLEFS_NAME_PREFIX
+	string "Prefijo del nombre en el anuncio"
+	default "BleFs-"
+	help
+	  El nombre que se anuncia (en la respuesta al escaneo) es este prefijo
+	  y, con BLEFS_NAME_ID_SUFFIX, 4 digitos hex sacados del ID del chip.
+	  La app filtra por scan.namePrefixes.
+
+config BLEFS_NAME_ID_SUFFIX
+	bool "Anadir 4 digitos hex del ID del chip al nombre"
+	default y
+
+config BLEFS_UUID_SERVICE
+	string "UUID del servicio (va tambien en el anuncio)"
+	default "f5000001-0b1e-4f5a-9c3d-1a2b3c4d5e6f"
+
+config BLEFS_UUID_CONTROL
+	string "UUID de la caracteristica de control (write)"
+	default "f5000002-0b1e-4f5a-9c3d-1a2b3c4d5e6f"
+
+config BLEFS_UUID_RESPONSE
+	string "UUID de la caracteristica de respuestas (notify)"
+	default "f5000003-0b1e-4f5a-9c3d-1a2b3c4d5e6f"
+
+config BLEFS_UUID_DATA
+	string "UUID de la caracteristica de datos del archivo (notify)"
+	default "f5000004-0b1e-4f5a-9c3d-1a2b3c4d5e6f"
+
+config BLEFS_MOUNT_POINT
+	string "Punto de montaje de LittleFS"
+	default "/lfs"
+	help
+	  La ruta "/" de la app es este directorio. La particion es el nodo
+	  de devicetree con la etiqueta blefs_partition (boards/*.overlay).
+
+config BLEFS_LABEL
+	string "Etiqueta que devuelve INFO"
+	default "LittleFS"
+
+config BLEFS_MAX_PATH
+	int "Longitud maxima de una ruta de la app"
+	default 64
+	range 8 200
+	help
+	  Igual que fs.maxPathLength del .json de la app.
+
+config BLEFS_CMD_QUEUE_DEPTH
+	int "Ordenes en cola hacia el hilo de trabajo"
+	default 16
+	help
+	  Cada una ocupa ~MTU bytes de RAM. Amortigua las subidas mientras la
+	  flash borra un bloque.
+
+config BLEFS_RX_QUEUE_TIMEOUT_MS
+	int "Espera maxima en el RX de Bluetooth si la cola esta llena (ms)"
+	default 500
+	help
+	  Con write con respuesta, esperar aqui retrasa la respuesta ATT y frena
+	  a la app (control de flujo de la subida). Si se agota, la escritura
+	  se rechaza con un error ATT.
+
+config BLEFS_TX_CREDITS
+	int "Notificaciones en vuelo a la vez"
+	default 8
+	help
+	  Cada notificacion espera un credito y lo devuelve al salir por la
+	  radio. No debe superar BT_ATT_TX_COUNT ni BT_CONN_TX_MAX.
+
+config BLEFS_UPLOAD_TIMEOUT_MS
+	int "Subida abandonada tras este tiempo sin datos (ms)"
+	default 15000
+
+config BLEFS_WORKER_STACK_SIZE
+	int "Pila del hilo de trabajo"
+	default 4096
+
+config BLEFS_WORKER_PRIORITY
+	int "Prioridad del hilo de trabajo"
+	default 7
+
+config BLEFS_SAMPLE_FILES
+	bool "Crear archivos de ejemplo si la raiz esta vacia al arrancar"
+	default y
+
+config BLEFS_UF2_TOUCH
+	bool "Abrir la consola USB a 1200 baudios reinicia en el bootloader UF2"
+	default y
+	depends on USB_DEVICE_STACK_NEXT && UART_LINE_CTRL && SOC_SERIES_NRF52
+
+module = BLEFS
+module-str = blefs
+source "subsys/logging/Kconfig.template.log_config"
+
+endmenu
+
+source "Kconfig.zephyr"

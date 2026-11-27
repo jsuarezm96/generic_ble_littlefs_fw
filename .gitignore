@@ -1,0 +1,11 @@
+# Compilaciones (west build, tools/build.ps1)
+/build*/
+/twister-out*/
+
+# Python
+__pycache__/
+
+# Editores
+*.swp
+*~
+.vscode/

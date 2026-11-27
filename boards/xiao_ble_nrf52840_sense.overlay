@@ -1,0 +1,2 @@
+/* XIAO nRF52840 Sense: la misma flash QSPI y la misma particion. */
+#include "xiao_ble_nrf52840.overlay"

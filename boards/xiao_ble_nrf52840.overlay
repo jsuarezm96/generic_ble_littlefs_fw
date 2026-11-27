@@ -1,0 +1,23 @@
+/*
+ * XIAO nRF52840 (xiao_ble/nrf52840). La Sense incluye este archivo.
+ *
+ * El sistema de archivos va en la flash QSPI externa (P25Q16H, 2 MB), entera.
+ * Es la misma particion que usa el firmware kayak_sensor_nrf52_dev: si la
+ * placa ya tiene sesiones grabadas, se ven desde la app.
+ *
+ * Para usar otra zona (p. ej. una particion de la flash interna), mueve la
+ * etiqueta blefs_partition a esa particion.
+ */
+
+&p25q16h {
+	partitions {
+		compatible = "fixed-partitions";
+		#address-cells = <1>;
+		#size-cells = <1>;
+
+		blefs_partition: partition@0 {
+			label = "blefs";
+			reg = <0x00000000 0x00200000>;
+		};
+	};
+};
